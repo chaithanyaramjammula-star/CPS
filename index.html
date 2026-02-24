@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>PRO PVP LABS | TRAINING</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body>
+    <div id="error-display"
+        style="display:none; position:fixed; top:0; left:0; right:0; background:red; color:white; padding:10px; z-index:9999;">
+    </div>
+    <script>
+        window.onerror = function (msg, url, line) {
+            const disp = document.getElementById('error-display');
+            disp.style.display = 'block';
+            disp.textContent = `ERROR: ${msg} In ${url} at line ${line}`;
+            return false;
+        };
+    </script>
+    <div id="app">
+        <!-- Global Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="nav-brand">PRO LABS</div>
+
+            <div class="nav-menu">
+                <button class="nav-item active" data-target="cps">
+                    CPS TEST
+                </button>
+                <button class="nav-item" data-target="gridshot">
+                    GRIDSHOT
+                </button>
+                <button class="nav-item" data-target="strafe">
+                    STRAFE SYNC
+                </button>
+                <button class="nav-item" data-target="stamina">
+                    STAMINA
+                </button>
+                <button class="nav-item" data-target="reaction">
+                    REACTION
+                </button>
+                <button class="nav-item" data-target="lurch">
+                    LURCH
+                </button>
+                <button class="nav-item" data-target="typing">
+                    TYPING
+                </button>
+            </div>
+
+            <div class="nav-settings">
+                <div class="theme-dot" data-theme="green"></div>
+                <div class="theme-dot" data-theme="blue"></div>
+                <div class="theme-dot" data-theme="red"></div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <header class="top-bar">
+                <h1 id="page-title">CLICK SPEED TEST</h1>
+                <div class="user-rank">RANK: <span id="global-rank">CIVILIAN</span></div>
+            </header>
+
+            <!-- View Containers -->
+
+            <!-- 1. CPS View (Existing) -->
+            <div id="view-cps" class="view active">
+                <div class="dashboard-grid">
+                    <!-- Stats Sidebar -->
+                    <aside class="game-sidebar">
+                        <div class="stat-card">
+                            <span class="label">TIMER</span>
+                            <span class="value" id="cps-timer">5.00</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="label">CPS</span>
+                            <span class="value" id="cps-score">0.0</span>
+                        </div>
+                        <div class="control-group">
+                            <div class="time-selector">
+                                <button class="mini-btn" data-time="1">1s</button>
+                                <button class="mini-btn active" data-time="5">5s</button>
+                                <button class="mini-btn" data-time="10">10s</button>
+                                <button class="mini-btn" data-time="60">60s</button>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Hero Area -->
+                    <div class="game-area">
+                        <div id="cps-hitbox" class="hero-pad">
+                            <div class="pad-content">
+                                <div class="big-number" id="cps-count">0</div>
+                                <div class="instruction">CLICK TO START</div>
+                            </div>
+                            <canvas id="cps-visualizer" class="visualizer"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Gridshot View -->
+            <div id="view-gridshot" class="view">
+                <div class="game-area full">
+                    <canvas id="gridshot-canvas"></canvas>
+                    <div class="overlay-ui">
+                        <div class="hud-stat">SCORE: <span id="grid-score">0</span></div>
+                        <div class="hud-stat">ACCURACY: <span id="grid-acc">100%</span></div>
+                        <div class="hud-stat">TIME: <span id="grid-time">60</span></div>
+                    </div>
+                    <div id="grid-start-screen" class="start-overlay">
+                        <button class="primary-btn" id="grid-start-btn">START GRIDSHOT</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Strafe Sync View -->
+            <div id="view-strafe" class="view">
+                <div class="game-area full">
+                    <canvas id="strafe-canvas"></canvas>
+                    <div class="overlay-ui">
+                        <div class="hud-stat">SYNC: <span id="strafe-sync">0%</span></div>
+                    </div>
+                    <div id="strafe-start-screen" class="start-overlay">
+                        <div class="instruction">HOLD 'A' and 'D' TO TRACK</div>
+                        <button class="primary-btn" id="strafe-start-btn">START TRACKING</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Stamina View -->
+            <div id="view-stamina" class="view">
+                <div class="stamina-container">
+                    <div class="stamina-bar-wrapper">
+                        <div class="stamina-bar" id="stamina-fill"></div>
+                        <div class="overdrive-marker"></div>
+                    </div>
+                    <div class="stamina-stats">
+                        <div class="stat">OVERDRIVE TIME: <span id="stamina-time">0.0s</span></div>
+                    </div>
+                    <div class="instruction">SPAM SPACEBAR TO CHARGE</div>
+                </div>
+            </div>
+
+            <!-- 5. Reaction View -->
+            <div id="view-reaction" class="view">
+                <div id="reaction-pad" class="reaction-pad waiting">
+                    <div class="reaction-text" id="reaction-text">CLICK TO START</div>
+                </div>
+            </div>
+
+            <!-- 6. Lurch View -->
+            <div id="view-lurch" class="view">
+                <canvas id="lurch-canvas"></canvas>
+                <div id="lurch-start-screen" class="start-overlay">
+                    <button class="primary-btn" id="lurch-start-btn">START MAZE</button>
+                </div>
+            </div>
+
+            <!-- 7. Typing View -->
+            <div id="view-typing" class="view">
+                <div class="typing-container">
+                    <div class="typing-stats">
+                        <div class="stat-card">
+                            <span class="label">TIME</span>
+                            <span class="value" id="typing-time">30</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="label">WPM</span>
+                            <span class="value" id="typing-wpm">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="label">ACCURACY</span>
+                            <span class="value" id="typing-acc">100%</span>
+                        </div>
+                    </div>
+
+                    <div class="word-display-wrapper" id="typing-wrapper">
+                        <div id="word-display" class="word-display">
+                            <!-- Words injected here -->
+                            <div class="instruction">CLICK OR TYPE TO START</div>
+                        </div>
+                        <div id="typing-focus-indicator" class="focus-indicator">Click to Focus</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Overlay (Fixed) -->
+            <div id="result-overlay" class="hidden">
+                <div class="modal">
+                    <div class="modal-header">
+                        <h2>SESSION COMPLETE</h2>
+                    </div>
+                    <div id="rank-text" class="rank-title">PENDING...</div>
+
+                    <div class="result-grid">
+                        <div class="m-stat">
+                            <div class="v" id="final-score">0</div>
+                            <div class="l">SCORE</div>
+                        </div>
+                        <div class="m-stat">
+                            <div class="v" id="final-cps">0</div>
+                            <div class="l">METRIC</div>
+                        </div>
+                    </div>
+
+                    <!-- Optional Histogram placeholder if needed -->
+                    <div class="histogram-wrapper" style="display: none;"></div>
+
+                    <button class="primary-btn" id="restart-btn">PLAY AGAIN</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
